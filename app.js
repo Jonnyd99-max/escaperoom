@@ -20,7 +20,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 renderer.outputColorSpace=T.SRGBColorSpace;
 const scene=new T.Scene();
 const camera=new T.PerspectiveCamera(58,1,.1,60);
-camera.position.set(0,3.4,7.4);camera.lookAt(0,1.15,-1.4);
+camera.position.set(0,2.9,3.95);camera.lookAt(0,1.25,-1.2);
 let roomGroup=null,objectGroups=new Map(),sparkles=[];
 
 function canvasTexture(w,h,paint){const c=document.createElement("canvas");c.width=w;c.height=h;
@@ -188,7 +188,7 @@ function buildRoom(){
     const g=buildObject(o);objectGroups.set(o.id,g);roomGroup.add(g);
     if(g.userData.spark){roomGroup.add(g.userData.spark);sparkles.push(g.userData.spark);}
   }
-  scene.add(roomGroup);refreshVisibility();
+  roomGroup.scale.x=.66;scene.add(roomGroup);refreshVisibility();
 }
 function refreshVisibility(){
   for(const o of lv.objects){const g=objectGroups.get(o.id);if(!g)continue;
@@ -351,7 +351,7 @@ $("#btn-menu").onclick=()=>{$("#complete").hidden=true;renderLevels();$("#levels
 function resize(){
   const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);
-  camera.aspect=w/h;camera.fov=camera.aspect<.8?66:52;camera.updateProjectionMatrix();
+  camera.aspect=w/h;camera.fov=camera.aspect<.8?62:52;camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(canvas);addEventListener("resize",resize);
 const clock=new T.Clock();
