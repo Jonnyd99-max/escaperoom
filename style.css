@@ -1,0 +1,43 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#10101c;color:#f4f1ea;touch-action:manipulation}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,#23233c,#17172a);border-bottom:2px solid #d9a441}
+header button{width:44px;height:44px;flex:0 0 44px;font-size:20px;border-radius:12px;border:1px solid #45456e;background:#2a2a48;color:#fff;cursor:pointer}
+header button:active{transform:scale(.95)}
+#title{flex:1;min-width:0}
+#title b{display:block;letter-spacing:2px;font-size:17px;color:#f2c14e}
+#title small{display:block;color:#c9c4d8;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;color:#c9c4d8;min-width:44px;text-align:center}
+#stage{position:relative;flex:1;min-height:0;background:#0a0a14}
+#game{width:100%;height:100%;display:block;touch-action:none}
+#toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) translateY(-8px);background:rgba(16,16,32,.92);border:1px solid #d9a441;color:#ffe9b8;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:94%}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#message{margin:0;padding:11px 14px;min-height:52px;background:#1b1b30;font-size:16px;line-height:1.35;border-top:1px solid #34345a}
+#inventory{display:flex;gap:8px;padding:10px 12px;background:#14142a;min-height:66px;align-items:center;overflow-x:auto}
+#inv-empty{color:#8f8bb0;font-size:14px}
+.item{flex:0 0 auto;min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid #45456e;background:linear-gradient(180deg,#33335c,#24244a);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.item.selected{border-color:#f2c14e;background:linear-gradient(180deg,#6b5320,#4a3a14);box-shadow:0 0 0 2px rgba(242,193,78,.35)}
+footer{display:flex;justify-content:space-between;gap:8px;padding:7px 14px calc(7px + env(safe-area-inset-bottom));background:#10101f;color:#8f8bb0;font-size:12.5px}
+.overlay{position:fixed;inset:0;background:rgba(6,6,16,.78);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
+.overlay[hidden]{display:none}
+.modal{width:min(420px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#26264a,#181830);border:2px solid #d9a441;border-radius:22px;padding:22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.modal h2{margin:0 0 6px;font-size:26px}
+.modal .sub{color:#c9c4d8;margin:0 0 16px}
+.modal .big{font-size:56px}
+#keypad-display{font-size:36px;letter-spacing:10px;font-weight:800;background:#0d0d1e;border:1px solid #45456e;border-radius:14px;padding:12px;margin:14px 0;color:#2ee6a8;min-height:68px}
+#keypad-display.shake{animation:shake .35s;color:#ff6b6b}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#keypad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+#keypad-grid button{min-height:60px;font-size:24px;font-weight:800;border-radius:16px;border:1px solid #45456e;background:#2e2e56;color:#fff;cursor:pointer}
+#keypad-grid button:active{background:#d9a441;color:#181830}
+#level-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.level-btn{min-height:74px;border-radius:16px;border:2px solid #45456e;background:linear-gradient(180deg,#30305c,#202040);color:#fff;cursor:pointer;text-align:left;padding:10px 12px}
+.level-btn b{display:block;font-size:16px}
+.level-btn small{color:#c9c4d8;font-size:12.5px;display:block;margin-top:2px}
+.level-btn:disabled{opacity:.42;cursor:not-allowed}
+.level-btn.done{border-color:#2ee6a8}
+button.wide{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;border:1px solid #45456e}
+button.primary{background:linear-gradient(180deg,#f2c14e,#d9a441);color:#241a05;border:none}
+button.secondary{background:#2a2a48;color:#fff}
+@media(min-width:700px){#app{max-width:640px}footer{font-size:13px}}

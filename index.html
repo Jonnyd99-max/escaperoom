@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Escape Room — 10 Rooms</title>
+<meta name="description" content="A 3D escape room game: 10 single-room levels. Find items, move furniture, crack codes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <button id="btn-levels" aria-label="Level select">☰</button>
+    <div id="title"><b>ESCAPE ROOM</b><small id="level-name">Level 1 · The Study</small></div>
+    <span id="timer">0:00</span>
+    <button id="btn-hint" aria-label="Hint">💡</button>
+    <button id="btn-mute" aria-label="Sound on or off">🔊</button>
+  </header>
+  <section id="stage">
+    <canvas id="game" aria-label="3D escape room. Tap objects to search them, drag furniture to move it."></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="inventory" aria-label="Inventory"><span id="inv-empty">Inventory empty — tap objects to search</span></section>
+  <footer><span>Tap = search / use selected item</span><span>Drag = move furniture</span></footer>
+</main>
+
+<div id="keypad" class="overlay" hidden>
+  <div class="modal">
+    <h2 id="keypad-title">Enter code</h2>
+    <div id="keypad-display">· · ·</div>
+    <div id="keypad-grid"></div>
+    <button class="wide secondary" id="keypad-close">Close</button>
+  </div>
+</div>
+
+<div id="levels" class="overlay" hidden>
+  <div class="modal">
+    <h2>Choose a room</h2>
+    <p class="sub">Find items · move furniture · crack codes</p>
+    <div id="level-grid"></div>
+    <button class="wide secondary" id="levels-close">Close</button>
+  </div>
+</div>
+
+<div id="complete" class="overlay" hidden>
+  <div class="modal">
+    <div class="big">🔓</div>
+    <h2 id="complete-title">You escaped!</h2>
+    <p class="sub" id="complete-text"></p>
+    <button class="wide primary" id="btn-next">Next room ›</button>
+    <button class="wide secondary" id="btn-replay">Replay room</button>
+    <button class="wide secondary" id="btn-menu">All rooms</button>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
